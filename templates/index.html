@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crack Analyzer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 15px;
+            color: #38bdf8;
+        }
+
+        /* 🔥 NEW PREMIUM CREDITS */
+        .credits {
+            text-align: center;
+            margin: 10px auto 20px;
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .credits span {
+            display: block;
+            background: linear-gradient(90deg, #38bdf8, #a78bfa, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 🔥 Top Bar */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            background: #020617;
+            padding: 15px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            color: white;
+        }
+
+        button {
+            background: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        /* 🔥 Horizontal scroll */
+        .results-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            min-width: 320px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 0 20px rgba(56,189,248,0.2);
+        }
+
+        img {
+            width: 140px;
+            margin: 5px;
+            border-radius: 8px;
+        }
+
+        .circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            position: relative;
+            margin: 10px auto;
+        }
+
+        .circle-inner {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 90px;
+            height: 90px;
+            background: #020617;
+            border-radius: 50%;
+            line-height: 90px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .report {
+            font-size: 13px;
+            margin-top: 10px;
+            color: #cbd5f5;
+        }
+
+        .recommend {
+            color: #38bdf8;
+            margin-top: 5px;
+        }
+
+        .dip {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>🚀 AI Crack Analyzer Dashboard</h1>
+
+<!-- 🔥 IMPROVED CREDITS -->
+<div class="credits">
+    <span>SRIKANTH Y R [1JS23EI058]</span>
+    <span>PRAJWAL M [1JS23EI042]</span>
+    <span>SOMISHETTI VENKATA SHASHIDHAR [1JS23EI055]</span>
+    <span>SUHAS TH [1JS23EI058]</span>
+</div>
+
+<div class="top-bar">
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="ref_image" required>
+        <input type="file" name="test_image" multiple required>
+        <button type="submit">Analyze</button>
+    </form>
+</div>
+
+{% if results %}
+<div class="results-container">
+
+{% for r in results %}
+<div class="card">
+
+    <img src="{{ r.overlay }}">
+    <img src="{{ r.diff }}">
+
+    <div class="circle"
+        style="background: conic-gradient(
+            {% if r.severity == 'Severe' %} red
+            {% elif r.severity == 'Moderate' %} orange
+            {% else %} green {% endif %}
+            {{ r.damage }}%,
+            #1e293b {{ r.damage }}% 100%
+        );">
+        <div class="circle-inner">{{ r.damage }}%</div>
+    </div>
+
+    <h3 style="text-align:center;">{{ r.severity }}</h3>
+
+    <div class="report">{{ r.report }}</div>
+    <div class="recommend">{{ r.recommendation }}</div>
+
+    <div class="dip">
+        <b>DIP Method:</b><br>
+        {{ r.dip }}
+    </div>
+
+</div>
+{% endfor %}
+
+</div>
+{% endif %}
+
+</body>
+</html>
